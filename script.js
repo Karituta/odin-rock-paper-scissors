@@ -19,93 +19,89 @@ function getComputerChoice () {
     }
 }
 
-function getHumanChoice () {
-    const humanChoice = prompt("Rock, Paper, or Scissor?").toLowerCase();
+let humanScore = 0;
+let computerScore = 0;
+let round = 0;
 
-    switch (humanChoice) {
-        case "rock":
-            return "rock";
-        case "paper":
-            return "paper";
-        case "scissor":
-            return "scissor";
-    }
-}
+const action = document.querySelector("#action");
 
-function playGame () {
+function playRound (humanChoice) {
+  
+    computerChoice = getComputerChoice();
 
-    let humanScore = 0;
-    let computerScore = 0;
-
-    const playRound = function playRound () {
-        const computerChoice = getComputerChoice();
-        const humanChoice = getHumanChoice();
-
-        if (computerChoice == "rock") {
-            switch (humanChoice) {
-                case "rock":
-                    console.log("Computer: Rock\nHuman: Rock");
-                    console.log("Draw");
-                    break;
-                case "paper":
-                    console.log("Computer: Rock\nHuman: Paper");
-                    console.log("You WIN!");
-                    humanScore += 1;
-                    break;
-                case "scissor":
-                    console.log("Computer: Rock\nHuman: Scissor");
-                    console.log("You LOSE...");
-                    computerScore += 1;
-                    break;
-            }
-        } else if (computerChoice == "paper") {
-            switch (humanChoice) {
-                case "rock":
-                    console.log("Computer: Paper\nHuman: Rock");
-                    console.log("You LOSE...");
-                    computerScore += 1;
-                    break;
-                case "paper":
-                    console.log("Computer: Paper\nHuman: Paper");
-                    console.log("Draw");
-                    break;
-                case "scissor":
-                    console.log("Computer: Paper\nHuman: Scissor");
-                    console.log("You WIN!");
-                    humanScore += 1;
-                    break;
-            }
-        } else {
-            switch (humanChoice) {
-                case "rock":
-                    console.log("Computer: Scissor\nHuman: Rock");
-                    console.log("You WIN!");
-                    humanScore += 1;
-                    break;
-                case "paper":
-                    console.log("Computer: Scissor\nHuman: Paper");
-                    console.log("You LOSE...");
-                    computerScore += 1;
-                    break;
-                case "scissor":
-                    console.log("Computer: Scissor\nHuman: Scissor");
-                    console.log("Draw");
-                    break;
-            }
-        } 
-    };
-
-    for (let i = 0; i < 5; i++) {
-        playRound();
-    }
-
-    if (humanScore > computerScore) {
-        console.log(`You win with a score of ${humanScore} to ${computerScore}`);
-    } else if (computerScore > humanScore) {
-        console.log(`You loss with a score of ${humanScore} to ${computerScore}`);
+    if (computerChoice == "rock") {
+        switch (humanChoice) {
+            case "rock":
+                action.textContent = "Computer: Rock | Human: Rock -> Draw";
+                break;
+            case "paper":
+                action.textContent = "Computer: Rock | Human: Paper -> You WIN!";
+                humanScore += 1;
+                break;
+            case "scissor":
+                action.textContent = "Computer: Rock | Human: Scissor -> You LOSE...";
+                computerScore += 1;
+                break;
+        }
+    } else if (computerChoice == "paper") {
+        switch (humanChoice) {
+            case "rock":
+                action.textContent = "Computer: Paper | Human: Rock -> You LOSE...";
+                computerScore += 1;
+                break;
+            case "paper":
+                action.textContent = "Computer: Paper | Human: Paper -> Draw";
+                break;
+            case "scissor":
+                action.textContent = "Computer: Paper | Human: Scissor -> You WIN!";
+                humanScore += 1;
+                break;
+        }
     } else {
-        console.log(`Its a draw with a score of ${humanScore} to ${computerScore}`);
+        switch (humanChoice) {
+            case "rock":
+                action.textContent = "Computer: Scissor | Human: Rock -> You WIN!";
+                humanScore += 1;
+                break;
+            case "paper":
+                action.textContent = "Computer: Scissor | Human: Paper -> You LOSE...";
+                computerScore += 1;
+                break;
+            case "scissor":
+                action.textContent = "Computer: Scissor | Human: Scissor -> Draw";
+                break;
+        }
+    } 
+}
+
+
+function checkWin() {
+    if (humanScore > computerScore) {
+        return `You win with a score of ${humanScore} to ${computerScore}`;
+    } else if (computerScore > humanScore) {
+        return `You loss with a score of ${humanScore} to ${computerScore}`;
+    } else {
+        return `Its a draw with a score of ${humanScore} to ${computerScore}`;
     }
 }
 
-playGame();
+const score = document.querySelector("#score");
+score.textContent = `Human: ${humanScore} vs Computer ${computerScore}`;
+
+const input = document.querySelector("#input");
+input.addEventListener("click", (e) => {
+
+    console.log(round);
+
+    if (round == 4) {
+        action.textContent = checkWin();
+        round = 0;
+        humanScore = 0;
+        computerScore = 0;
+    }else{
+        const humanChoice = e.target.id;
+        playRound(humanChoice);
+        score.textContent = `Human: ${humanScore} vs Computer ${computerScore}`;
+        round++;
+    }
+});
